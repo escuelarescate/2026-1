@@ -1,9 +1,35 @@
 // Edita solo este archivo para actualizar la página.
-// Fotos del curso: "fotos/curso/01.jpg"
 const GALERIA = [];
 // [grado, nombre, [rutas de fotos]]
 const ALUMNOS = [
-  ["Grado", "Alumno de ejemplo 1", []],
-  ["Grado", "Alumno de ejemplo 2", []],
-  ["Grado", "Alumno de ejemplo 3", []]
+  ["Teniente de Infantería", "Yordan Daneri López Tello", []],
+  ["Teniente de Infantería", "Gerson Basilio Abac Vicente", []],
+  ["Teniente de Infantería", "Francisco Daniel Rivas García", []],
+  ["Subteniente de Infantería", "Lucas Daniel Martinez Artal", []],
+  ["Subteniente de Infantería", "Diego René Morales Solórzano", []],
+  ["Cabo Especialista", "Edwin Efrain Sánchez Ba", []],
+  ["Sold. 1ra. Especialista", "José Antonio Cordón Paz", []],
+  ["Sold. 1ra. Especialista", "Oscar Leonel Sánchez Ortiz", []],
+  ["Sold. 1ra. Especialista", "Gregorio Yat Xol", []],
+  ["Sold. 1ra. Especialista", "Manuel Enrique Pacheco López", []],
+  ["Sold. 1ra. Especialista", "Fredy Fernando Buc Chonay", []],
+  ["Sold. 2da. Especialista", "Cesar Ottoniel Pec Coy", []],
+  ["Sold. 2da. Especialista", "Edwin Anibal Maldonado Zacarias", []],
+  ["Sold. 2da. Especialista", "Angel Josué Pérez Aguirre", []],
+  ["Sold. 2da. Especialista", "José Maria Coc Caal", []],
+  ["Sold. 2da. Especialista", "Marvin Enrique Tista Ajanel", []],
+  ["Sold. 2da. Especialista", "Gerson Danilo Ramos Lemus", []],
+  ["Sold. 2da. Especialista", "Brayan Abelino Hernández Guzmán", []],
+  ["Sold. 2da. Especialista", "Geovany Pa Cac", []],
+  ["Sargento Primero", "Mynor Leonardo Cho Paau", []],
+  ["Sargento Primero", "Edgar Baudilio Choc Cac", []],
+  ["Sargento Segundo", "David Gabaón Ico Tiul", []],
+  ["Sargento Segundo", "Bayron Simeón Choc Cac", []],
+  ["Sargento Segundo", "Brayan Euris Morales Sales", []],
+  ["Sargento Segundo", "Lesbia Susana Mendoza Sacol", []],
+  ["Sargento Segundo", "Dilder Anselmo Choc Cucul", []],
+  ["Cabo", "José Maria Baran Quino", []],
+  ["Cabo", "Mynor Leonardo Chocooj Teletor", []],
+  ["Cabo", "Jaime Danilo Chub Ical", []],
+  ["Cabo", "Ervin Salvador Saquil Toc", []]
 ];
