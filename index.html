@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Curso Especializado de Rescate, Promoción I-2026</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f3f3f5;--ink:#17171a;--mute:#66666e;--red:#c4161c;--gold:#d6b25e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--soft:#161618;--ink:#f5f5f7;--mute:#a1a1a8;--red:#ff4a4f}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{min-height:90svh;display:grid;place-content:center;text-align:center;padding:24px;background:#120607;color:#fff}
+h1{font-size:clamp(2.6rem,9vw,7rem);line-height:1;letter-spacing:-.035em;max-width:11ch;margin:auto}
+header p{color:var(--gold);font-size:1.3rem;margin:24px 0}
+header a{color:#fff}
+section{max-width:1100px;margin:auto;padding:88px 20px}
+h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.025em;margin-bottom:24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.ph{aspect-ratio:4/3;background:var(--soft);border-radius:14px;display:grid;place-items:center;color:var(--mute);overflow:hidden}
+img{width:100%;height:100%;object-fit:cover}
+input{width:100%;font:inherit;padding:14px 18px;margin-bottom:24px;border:0;border-radius:12px;background:var(--soft);color:var(--ink)}
+button{font:inherit;color:inherit;text-align:left;border:0;background:var(--soft);border-radius:14px;padding:18px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--red)}
+button b{display:block}button span{color:var(--mute);font-size:.9rem}
+dialog{margin:auto;width:min(92vw,760px);border:0;border-radius:20px;padding:24px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000b}
+dialog h3{margin-bottom:16px;padding-right:90px}
+dialog form{float:right}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Curso Especializado de Rescate</h1>
+  <p>Promoción I-2026</p>
+  <a href="#alumnos">Ver a los alumnos</a>
+</header>
+<main>
+  <section>
+    <h2>El curso</h2>
+    <p>Escribe aquí la reseña del curso: fechas, duración, fases de instrucción y un mensaje para la promoción.</p>
+  </section>
+  <section>
+    <h2>Fotografías</h2>
+    <div class="grid" id="galeria"></div>
+  </section>
+  <section id="alumnos">
+    <h2>Alumnos</h2>
+    <input id="buscar" type="search" placeholder="Buscar por nombre o grado" aria-label="Buscar alumno">
+    <div class="grid" id="lista"></div>
+    <p id="vacio" hidden>No hay alumnos con ese nombre o grado.</p>
+  </section>
+</main>
+<dialog id="ficha">
+  <form method="dialog"><button>Cerrar</button></form>
+  <h3 id="nombre"></h3>
+  <div class="grid" id="fotos"></div>
+</dialog>
+<script>
+// Fotos del curso: rutas como "fotos/curso/01.jpg"
+const galeria = [];
+// Alumnos de ejemplo: [grado, nombre, [rutas de fotos]]
+const alumnos = [
+  ["Grado", "Alumno de ejemplo 1", []],
+  ["Grado", "Alumno de ejemplo 2", []],
+  ["Grado", "Alumno de ejemplo 3", []]
+];
+const $ = id => document.getElementById(id);
+function pintarFotos(caja, rutas, alt) {
+  caja.replaceChildren(...(rutas.length ? rutas : [null, null, null]).map(r => {
+    const d = document.createElement("div");
+    d.className = "ph";
+    if (r) {
+      const i = new Image();
+      i.loading = "lazy"; i.src = r; i.alt = alt;
+      d.append(i);
+    } else d.textContent = "Foto pendiente";
+    return d;
+  }));
+}
+function pintarLista(q = "") {
+  const limpio = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const res = alumnos.filter(a => limpio(a[0] + " " + a[1]).includes(limpio(q)));
+  $("lista").replaceChildren(...res.map(([grado, nombre, fotos]) => {
+    const b = document.createElement("button");
+    const n = document.createElement("b"), g = document.createElement("span");
+    n.textContent = nombre; g.textContent = grado;
+    b.append(n, g);
+    b.onclick = () => {
+      $("nombre").textContent = grado + " " + nombre;
+      pintarFotos($("fotos"), fotos, nombre);
+      $("ficha").showModal();
+    };
+    return b;
+  }));
+  $("vacio").hidden = res.length > 0;
+}
+$("buscar").oninput = e => pintarLista(e.target.value);
+pintarFotos($("galeria"), galeria, "Fotografía del curso");
+pintarLista();
+</script>
+</body>
+</html>
