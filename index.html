@@ -48,16 +48,22 @@ header>*{translate:0 calc(var(--h,0) * -80px);scale:calc(1 - var(--h,0) * .25);o
 .rv{opacity:0;translate:0 60px;scale:.96;transition:opacity .8s,translate .8s,scale .8s}
 .rv.ver{opacity:1;translate:0;scale:1}
 @media(prefers-reduced-motion:reduce){header>*{translate:none;scale:1;opacity:1}.rv{opacity:1;translate:0;scale:1;transition:none}#curso p span{opacity:1}}
+/* zoom de la foto grupal */
+#zoom{height:260vh;background:#000}
+#zoom div{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+#zoom img{width:min(100%,1200px);max-height:100svh;object-fit:contain;scale:calc(.7 + var(--z,0) * 1.8);opacity:calc((1 - var(--z,0)) * 4)}
+@media(prefers-reduced-motion:reduce){#zoom{height:auto}#zoom div{position:static}#zoom img{scale:1;opacity:1}}
 </style>
 </head>
 <body>
-<nav><a href="#curso">Curso</a><a href="#fotos">Fotos</a><a href="#alumnos">Alumnos</a></nav>
+<nav><a href="#zoom">Curso</a><a href="#fotos">Fotos</a><a href="#alumnos">Alumnos</a></nav>
 <header>
   <img src="escudo.png" alt="Escudo de la Escuela Rescatista Militar">
   <h1><span>Curso especializado</span> <span>de rescate</span></h1>
   <p>Promoción I-2026</p>
 </header>
 <main>
+<div id="zoom"><div><img src="foto-grupal.jpg" alt="Foto grupal de la promoción"></div></div>
 <section id="curso"><h2>El curso</h2><p>Escribe aquí la reseña: fechas, duración, fases de instrucción y un mensaje para la promoción.</p></section>
 <section id="fotos"><h2>Fotografías</h2><div class="grid" id="galeria"></div></section>
 <section id="alumnos"><h2>Alumnos</h2>
@@ -108,6 +114,8 @@ const texto = document.querySelector("#curso p");
 texto.replaceChildren(...texto.textContent.split(" ").map(w => el("span", "", w + " ")));
 function scroll_() {
   document.documentElement.style.setProperty("--h", Math.min(scrollY / (innerHeight * .8), 1));
+  const z = $("zoom").getBoundingClientRect();
+  $("zoom").style.setProperty("--z", Math.max(0, Math.min(-z.top / (z.height - innerHeight), 1)));
   const r = texto.getBoundingClientRect();
   const k = (innerHeight * .85 - r.top) / (r.height * .8) * texto.children.length;
   [...texto.children].forEach((s, i) => s.classList.toggle("on", i < k));
