@@ -5,101 +5,119 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Curso Especializado de Rescate, Promoción I-2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--soft:#f3f3f5;--ink:#17171a;--mute:#66666e;--red:#c4161c;--gold:#d6b25e}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--soft:#161618;--ink:#f5f5f7;--mute:#a1a1a8;--red:#ff4a4f}}
+:root{color-scheme:light;--bg:#d9dad5;--card:#c8cabf;--ink:#151613;--mute:#4c4f46;--or:#ff6a00;--olive:#4b5320}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161714;--card:#24261f;--ink:#eceee6;--mute:#a4a79b}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{min-height:90svh;display:grid;place-content:center;text-align:center;padding:24px;background:#120607;color:#fff}
-h1{font-size:clamp(2.6rem,9vw,7rem);line-height:1;letter-spacing:-.035em;max-width:11ch;margin:auto}
-header p{color:var(--gold);font-size:1.3rem;margin:24px 0}
-header a{color:#fff}
-section{max-width:1100px;margin:auto;padding:88px 20px}
-h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.025em;margin-bottom:24px}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,nav a{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:center;gap:28px;padding:14px;background:#0b0c0acc;backdrop-filter:blur(14px);z-index:2}
+nav a{color:#fff;text-decoration:none;font-size:1.1rem}nav a:hover{color:var(--or)}
+header{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:80px 20px 70px;color:#fff;background:radial-gradient(circle at 50% 32%,var(--olive),#0b0c0a 68%);clip-path:polygon(0 0,100% 0,100% 94%,0 100%)}
+header img{width:min(62vw,300px);height:auto;filter:drop-shadow(0 18px 30px #000a);animation:in .9s both}
+h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.92;margin-top:24px;animation:in .9s .2s both}
+h1 span{display:block}
+header p{background:var(--or);color:#000;font-weight:600;padding:6px 28px;margin-top:20px;transform:skew(-12deg)}
+@keyframes in{from{opacity:0;transform:translateY(30px)}}
+section{max-width:1100px;margin:auto;padding:80px 20px}
+h2{font-size:clamp(2.4rem,6vw,4rem);border-left:12px solid var(--or);padding-left:16px;line-height:1;margin-bottom:28px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
-.ph{aspect-ratio:4/3;background:var(--soft);border-radius:14px;display:grid;place-items:center;color:var(--mute);overflow:hidden}
-img{width:100%;height:100%;object-fit:cover}
-input{width:100%;font:inherit;padding:14px 18px;margin-bottom:24px;border:0;border-radius:12px;background:var(--soft);color:var(--ink)}
-button{font:inherit;color:inherit;text-align:left;border:0;background:var(--soft);border-radius:14px;padding:18px;cursor:pointer}
-button:hover,button:focus-visible{outline:2px solid var(--red)}
-button b{display:block}button span{color:var(--mute);font-size:.9rem}
-dialog{margin:auto;width:min(92vw,760px);border:0;border-radius:20px;padding:24px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#000b}
-dialog h3{margin-bottom:16px;padding-right:90px}
-dialog form{float:right}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+button,input{font:inherit;color:inherit;border:0;border-radius:4px;background:var(--card)}
+button{cursor:pointer;padding:18px;text-align:left}
+button:hover,button:focus-visible{outline:3px solid var(--or)}
+.al{border-bottom:5px solid var(--olive)}.al b{display:block}.al span{color:var(--mute)}
+.ph{aspect-ratio:4/3;padding:0;overflow:hidden;color:var(--mute);text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+input{width:100%;padding:14px 18px;margin-bottom:24px}
+dialog{margin:auto;width:min(94vw,860px);border:2px solid var(--or);padding:20px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000d}
+dialog h3{margin:12px 0}
+#visor img{width:100%;max-height:70svh;object-fit:contain}
+.ctr{display:flex;justify-content:space-between;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+/* efectos al hacer scroll */
+header{position:sticky;top:0;z-index:0;clip-path:none}
+main{position:relative;z-index:1;background:var(--bg)}
+header>*{translate:0 calc(var(--h,0) * -80px);scale:calc(1 - var(--h,0) * .25);opacity:calc(1 - var(--h,0))}
+#curso p{font:800 clamp(2rem,5vw,3.8rem)/1.15 "Barlow Condensed",Impact,sans-serif;min-height:50svh}
+#curso p span{opacity:.15;transition:opacity .2s}#curso p span.on{opacity:1}
+#galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}
+#galeria>button{flex:0 0 min(85%,680px);scroll-snap-align:center;aspect-ratio:16/10;border-radius:22px}
+.rv{opacity:0;translate:0 60px;scale:.96;transition:opacity .8s,translate .8s,scale .8s}
+.rv.ver{opacity:1;translate:0;scale:1}
+@media(prefers-reduced-motion:reduce){header>*{translate:none;scale:1;opacity:1}.rv{opacity:1;translate:0;scale:1;transition:none}#curso p span{opacity:1}}
 </style>
 </head>
 <body>
+<nav><a href="#curso">Curso</a><a href="#fotos">Fotos</a><a href="#alumnos">Alumnos</a></nav>
 <header>
-  <h1>Curso Especializado de Rescate</h1>
+  <img src="escudo.png" alt="Escudo de la Escuela Rescatista Militar">
+  <h1><span>Curso especializado</span> <span>de rescate</span></h1>
   <p>Promoción I-2026</p>
-  <a href="#alumnos">Ver a los alumnos</a>
 </header>
 <main>
-  <section>
-    <h2>El curso</h2>
-    <p>Escribe aquí la reseña del curso: fechas, duración, fases de instrucción y un mensaje para la promoción.</p>
-  </section>
-  <section>
-    <h2>Fotografías</h2>
-    <div class="grid" id="galeria"></div>
-  </section>
-  <section id="alumnos">
-    <h2>Alumnos</h2>
-    <input id="buscar" type="search" placeholder="Buscar por nombre o grado" aria-label="Buscar alumno">
-    <div class="grid" id="lista"></div>
-    <p id="vacio" hidden>No hay alumnos con ese nombre o grado.</p>
-  </section>
+<section id="curso"><h2>El curso</h2><p>Escribe aquí la reseña: fechas, duración, fases de instrucción y un mensaje para la promoción.</p></section>
+<section id="fotos"><h2>Fotografías</h2><div class="grid" id="galeria"></div></section>
+<section id="alumnos"><h2>Alumnos</h2>
+  <input id="buscar" type="search" placeholder="Buscar por nombre o grado" aria-label="Buscar alumno">
+  <div class="grid" id="lista"></div>
+</section>
 </main>
-<dialog id="ficha">
-  <form method="dialog"><button>Cerrar</button></form>
-  <h3 id="nombre"></h3>
-  <div class="grid" id="fotos"></div>
-</dialog>
+<dialog id="ficha"><button id="cf">Cerrar</button><h3 id="nombre"></h3><div class="grid" id="suyas"></div></dialog>
+<dialog id="visor"><img id="grande" alt="Fotografía ampliada"><div class="ctr"><button id="ant">Anterior</button><button id="cv">Cerrar</button><button id="sig">Siguiente</button></div></dialog>
+<script src="datos.js"></script>
 <script>
-// Fotos del curso: rutas como "fotos/curso/01.jpg"
-const galeria = [];
-// Alumnos de ejemplo: [grado, nombre, [rutas de fotos]]
-const alumnos = [
-  ["Grado", "Alumno de ejemplo 1", []],
-  ["Grado", "Alumno de ejemplo 2", []],
-  ["Grado", "Alumno de ejemplo 3", []]
-];
 const $ = id => document.getElementById(id);
-function pintarFotos(caja, rutas, alt) {
-  caja.replaceChildren(...(rutas.length ? rutas : [null, null, null]).map(r => {
-    const d = document.createElement("div");
-    d.className = "ph";
-    if (r) {
-      const i = new Image();
-      i.loading = "lazy"; i.src = r; i.alt = alt;
-      d.append(i);
-    } else d.textContent = "Foto pendiente";
-    return d;
-  }));
-}
-function pintarLista(q = "") {
-  const limpio = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  const res = alumnos.filter(a => limpio(a[0] + " " + a[1]).includes(limpio(q)));
-  $("lista").replaceChildren(...res.map(([grado, nombre, fotos]) => {
-    const b = document.createElement("button");
-    const n = document.createElement("b"), g = document.createElement("span");
-    n.textContent = nombre; g.textContent = grado;
-    b.append(n, g);
-    b.onclick = () => {
-      $("nombre").textContent = grado + " " + nombre;
-      pintarFotos($("fotos"), fotos, nombre);
-      $("ficha").showModal();
-    };
+const el = (t, c, txt = "") => Object.assign(document.createElement(t), {className: c, textContent: txt});
+let set = [], n = 0;
+function ver(i) { n = (i + set.length) % set.length; $("grande").src = set[n]; }
+function fotos(caja, rutas) {
+  if (!rutas.length) return caja.replaceChildren(el("p", "", "Fotografías pendientes."));
+  caja.replaceChildren(...rutas.map((r, i) => {
+    const b = el("button", "ph"), img = new Image();
+    img.loading = "lazy"; img.src = r; img.alt = "Foto " + (i + 1);
+    b.append(img);
+    b.onclick = () => { set = rutas; ver(i); $("visor").showModal(); };
     return b;
   }));
-  $("vacio").hidden = res.length > 0;
 }
-$("buscar").oninput = e => pintarLista(e.target.value);
-pintarFotos($("galeria"), galeria, "Fotografía del curso");
-pintarLista();
+const limpio = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function lista(q = "") {
+  const res = ALUMNOS.filter(a => limpio(a[0] + " " + a[1]).includes(limpio(q)));
+  $("lista").replaceChildren(...res.map(([g, nom, f]) => {
+    const b = el("button", "al");
+    b.append(el("b", "", nom), el("span", "", g));
+    b.onclick = () => { $("nombre").textContent = g + " " + nom; fotos($("suyas"), f); $("ficha").showModal(); };
+    return b;
+  }));
+  if (!res.length) $("lista").append(el("p", "", "No hay alumnos con ese nombre o grado."));
+}
+$("buscar").oninput = e => lista(e.target.value);
+$("cf").onclick = () => $("ficha").close();
+$("cv").onclick = () => $("visor").close();
+$("ant").onclick = () => ver(n - 1);
+$("sig").onclick = () => ver(n + 1);
+let x = 0;
+$("grande").ontouchstart = e => x = e.touches[0].clientX;
+$("grande").ontouchend = e => { const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 40) ver(n + (d < 0 ? 1 : -1)); };
+fotos($("galeria"), GALERIA);
+lista();
+const texto = document.querySelector("#curso p");
+texto.replaceChildren(...texto.textContent.split(" ").map(w => el("span", "", w + " ")));
+function scroll_() {
+  document.documentElement.style.setProperty("--h", Math.min(scrollY / (innerHeight * .8), 1));
+  const r = texto.getBoundingClientRect();
+  const k = (innerHeight * .85 - r.top) / (r.height * .8) * texto.children.length;
+  [...texto.children].forEach((s, i) => s.classList.toggle("on", i < k));
+}
+addEventListener("scroll", scroll_, {passive: true});
+scroll_();
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("ver"); io.unobserve(e.target); }
+}), {threshold: .1});
+document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add("rv"); io.observe(x); });
 </script>
 </body>
 </html>
