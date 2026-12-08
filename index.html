@@ -55,6 +55,31 @@ header>*{translate:0 calc(var(--h,0) * -80px);scale:calc(1 - var(--h,0) * .25);o
 @media(prefers-reduced-motion:reduce){#zoom{height:auto}#zoom div{position:static}#zoom img{scale:1;opacity:1}}
 .mini{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:12px}
 #suyas .ph{aspect-ratio:1}
+/* 5 por fila */
+section#alumnos{max-width:1300px}
+#lista{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){#lista{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){#lista{grid-template-columns:repeat(2,1fr);gap:8px}}
+#lista .al{padding:10px;display:flex;flex-direction:column;transition:translate .25s}
+#lista .al:hover{translate:0 -6px}
+#lista .mini{aspect-ratio:9/10;object-fit:cover}
+.mini.vacia{object-fit:contain!important;opacity:.35;padding:12%}
+/* ficha del alumno */
+#ficha{width:min(92vw,560px,62svh);min-width:300px;max-height:96svh;padding:0;border:0;border-radius:24px;overflow:auto;background:#0b0c0a;color:#fff;box-shadow:0 0 0 2px var(--or),0 30px 90px #000}
+#ficha[open]{animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+#ficha::backdrop{background:#000c;backdrop-filter:blur(14px)}
+@keyframes pop{from{opacity:0;scale:.7}}
+#ficha figure{position:relative}
+#retrato{display:block;width:100%;aspect-ratio:9/10;object-fit:cover}
+#retrato.vacia{object-fit:contain;padding:18%;opacity:.4}
+#ficha figcaption{text-align:center;padding:16px 56px 22px;border-top:5px solid var(--or)}
+#grado{color:var(--or);font-weight:600;text-transform:uppercase}
+#nombre{margin:4px 0 0;font:800 2rem/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+#cf,#fa,#fs{position:absolute;z-index:1;width:44px;height:44px;padding:0;text-align:center;border-radius:50%;background:#000a;color:#fff;font-size:1.5rem}
+#cf{top:12px;right:12px}#fa,#fs{top:40%}#fa{left:10px}#fs{right:10px}
+#suyas{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);padding:0 12px}
+#suyas:not(:empty){padding-bottom:12px}
+#retrato:not(.vacia),#lista .mini:not(.vacia){clip-path:inset(4.2%);scale:1.092}
 </style>
 </head>
 <body>
@@ -73,7 +98,12 @@ header>*{translate:0 calc(var(--h,0) * -80px);scale:calc(1 - var(--h,0) * .25);o
   <div class="grid" id="lista"></div>
 </section>
 </main>
-<dialog id="ficha"><button id="cf">Cerrar</button><h3 id="nombre"></h3><div class="grid" id="suyas"></div></dialog>
+<dialog id="ficha" aria-labelledby="nombre">
+  <button id="cf" aria-label="Cerrar">✕</button>
+  <figure><img id="retrato" alt=""><figcaption><span id="grado"></span><h3 id="nombre"></h3></figcaption></figure>
+  <div id="suyas"></div>
+  <button id="fa" aria-label="Alumno anterior">‹</button><button id="fs" aria-label="Alumno siguiente">›</button>
+</dialog>
 <dialog id="visor"><img id="grande" alt="Fotografía ampliada"><div class="ctr"><button id="ant">Anterior</button><button id="cv">Cerrar</button><button id="sig">Siguiente</button></div></dialog>
 <script src="datos.js"></script>
 <script>
@@ -91,20 +121,36 @@ function fotos(caja, rutas) {
     return b;
   }));
 }
+let vistos = [], actual = 0;
+function abrir(i) {
+  actual = (i + vistos.length) % vistos.length;
+  const [g, nom, f] = vistos[actual];
+  $("grado").textContent = g;
+  $("nombre").textContent = nom;
+  Object.assign($("retrato"), {src: f[0] || "escudo.png", alt: nom, className: f[0] ? "" : "vacia"});
+  if (f.length > 1) fotos($("suyas"), f.slice(1)); else $("suyas").replaceChildren();
+}
 const limpio = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 function lista(q = "") {
   const res = ALUMNOS.filter(a => limpio(a[0] + " " + a[1]).includes(limpio(q)));
   $("lista").replaceChildren(...res.map(([g, nom, f]) => {
     const b = el("button", "al");
-    if (f[0]) b.append(Object.assign(new Image(), {src: f[0], alt: "", loading: "lazy", className: "mini"}));
+    b.append(Object.assign(new Image(), {src: f[0] || "escudo.png", alt: "", loading: "lazy", className: f[0] ? "mini" : "mini vacia"}));
     b.append(el("b", "", nom), el("span", "", g));
-    b.onclick = () => { $("nombre").textContent = g + " " + nom; fotos($("suyas"), f); $("ficha").showModal(); };
+    b.onclick = () => { vistos = res; abrir(res.findIndex(a => a[1] === nom)); $("ficha").showModal(); };
     return b;
   }));
   if (!res.length) $("lista").append(el("p", "", "No hay alumnos con ese nombre o grado."));
 }
 $("buscar").oninput = e => lista(e.target.value);
 $("cf").onclick = () => $("ficha").close();
+$("fa").onclick = () => abrir(actual - 1);
+$("fs").onclick = () => abrir(actual + 1);
+$("ficha").onclick = e => { if (e.target === $("ficha")) $("ficha").close(); };
+$("ficha").onkeydown = e => { if (e.key === "ArrowLeft") abrir(actual - 1); if (e.key === "ArrowRight") abrir(actual + 1); };
+let xf = 0;
+$("retrato").ontouchstart = e => xf = e.touches[0].clientX;
+$("retrato").ontouchend = e => { const d = e.changedTouches[0].clientX - xf; if (Math.abs(d) > 40) abrir(actual + (d < 0 ? 1 : -1)); };
 $("cv").onclick = () => $("visor").close();
 $("ant").onclick = () => ver(n - 1);
 $("sig").onclick = () => ver(n + 1);
