@@ -2,11 +2,11 @@
 const GALERIA = [];
 // [grado, nombre, [rutas de fotos]]
 const ALUMNOS = [
-  ["Teniente de Infantería", "Yordan Daneri López Tello", []],
-  ["Teniente de Infantería", "Gerson Basilio Abac Vicente", []],
-  ["Teniente de Infantería", "Francisco Daniel Rivas García", []],
-  ["Subteniente de Infantería", "Lucas Daniel Martinez Artal", []],
-  ["Subteniente de Infantería", "Diego René Morales Solórzano", []],
+  ["Teniente de Infantería", "Yordan Daneri López Tello", ["fotos/alumnos/LOPEZ_TELLO.png"]],
+  ["Teniente de Infantería", "Gerson Basilio Abac Vicente", ["fotos/alumnos/ABAC_VICENTE.png"]],
+  ["Teniente de Infantería", "Francisco Daniel Rivas García", ["fotos/alumnos/RIVAS_GARCIA.png"]],
+  ["Subteniente de Infantería", "Lucas Daniel Martinez Artal", ["fotos/alumnos/MARTINEZ_ARTAL.png"]],
+  ["Subteniente de Infantería", "Diego René Morales Solórzano", ["fotos/alumnos/MORALES_SOLORZANO.png"]],
   ["Cabo Especialista", "Edwin Efrain Sánchez Ba", ["fotos/alumnos/SANCHEZ_BA.png"]],
   ["Sold. 1ra. Especialista", "José Antonio Cordón Paz", ["fotos/alumnos/CORDON_PAZ.png"]],
   ["Sold. 1ra. Especialista", "Oscar Leonel Sánchez Ortiz", ["fotos/alumnos/SANCHEZ_ORTIZ.png"]],
