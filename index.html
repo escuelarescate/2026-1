@@ -211,21 +211,37 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
 <script>
 (() => {
   const L = document.getElementById("loader"), P = document.getElementById("pct");
-  const imgs = [...document.images].filter(i => !i.closest("#loader"));
-  imgs.forEach(i => i.loading = "eager");
-  let ok = 0, fin = false, t0 = performance.now();
-  const sube = () => {
+  const imgs = [...document.images].filter(i => i.getAttribute("src") && !i.closest("#loader") && !i.closest("dialog"));
+  let ok = 0, fin = false, ultimo = performance.now();
+  const t0 = ultimo;
+  const pinta = () => {
     const p = imgs.length ? Math.round(ok / imgs.length * 100) : 100;
     L.style.setProperty("--p", p); P.textContent = p + "%";
-    if (ok >= imgs.length) cerrar();
   };
   function cerrar() {
     if (fin) return; fin = true;
     setTimeout(() => { L.classList.add("fuera"); document.body.classList.remove("cargando"); }, Math.max(0, 1100 - (performance.now() - t0)));
   }
-  imgs.forEach(i => i.complete ? ok++ : ["load", "error"].forEach(e => i.addEventListener(e, () => { ok++; sube(); }, {once: true})));
-  sube();
-  setTimeout(cerrar, 12000);
+  function listo() { ok++; ultimo = performance.now(); pinta(); if (ok >= imgs.length) cerrar(); }
+  imgs.forEach(i => {
+    i.loading = "eager";
+    const src = i.getAttribute("src");
+    let intentos = 0, contada = false;
+    const cuenta = () => { if (!contada) { contada = true; listo(); } };
+    const cargada = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(cuenta);
+    const falla = () => {
+      if (contada) return;
+      if (++intentos <= 3) setTimeout(() => { i.src = src + (src.includes("?") ? "&" : "?") + "r=" + intentos; }, 700 * intentos);
+      else cuenta();
+    };
+    i.addEventListener("load", cargada);
+    i.addEventListener("error", falla);
+    if (i.complete) (i.naturalWidth ? cargada() : falla());
+  });
+  pinta();
+  if (!imgs.length) cerrar();
+  setInterval(() => { if (!fin && performance.now() - ultimo > 10000) cerrar(); }, 1000);
+  setTimeout(cerrar, 90000);
 })();
 </script>
 </body>
