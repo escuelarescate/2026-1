@@ -101,6 +101,19 @@ body.cargando{overflow:hidden}
 @keyframes giro{to{rotate:1turn}}
 @keyframes pulso{50%{scale:1.07}}
 @media(prefers-reduced-motion:reduce){#loader .aro::before,#loader .mand{animation:none}#loader .sup{rotate:12deg}#loader .inf{rotate:-12deg}}
+/* aviso para deslizar */
+header{padding:70px 20px 110px}
+header img{width:min(62vw,300px,26svh)}
+h1{font-size:clamp(2.4rem,min(10vw,10.5svh),7.5rem)}
+.baja{position:fixed;z-index:3;inset:auto 0 max(16px,env(safe-area-inset-bottom)) 0;margin:auto;width:fit-content;display:grid;justify-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.baja span{color:var(--or)}
+.baja i{width:26px;height:44px;border:2px solid #fff;border-radius:14px;position:relative}
+.baja i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--or);animation:rueda 1.6s ease-in-out infinite}
+.baja::after{content:"";width:10px;height:10px;border:solid var(--or);border-width:0 3px 3px 0;rotate:45deg;animation:flecha 1.6s ease-in-out infinite}
+header>.baja{translate:none;scale:none;opacity:calc(1 - var(--h,0) * 10)}
+@keyframes rueda{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:0 16px}}
+@keyframes flecha{0%,100%{translate:0 0;opacity:.4}50%{translate:0 6px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.baja i::after,.baja::after{animation:none}}
 </style>
 </head>
 <body class="cargando">
@@ -120,6 +133,7 @@ body.cargando{overflow:hidden}
   <img src="escudo.png" alt="Escudo de la Escuela Rescatista Militar">
   <h1><span>Curso especializado</span> <span>de rescate</span></h1>
   <p>Promoción I-2026</p>
+  <a class="baja" href="#zoom" aria-label="Desliza para ver más"><span>Desliza</span><i></i></a>
 </header>
 <main>
 <div id="zoom"><div><img src="foto-grupal.jpg" alt="Foto grupal de la promoción"></div></div>
@@ -211,7 +225,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
 <script>
 (() => {
   const L = document.getElementById("loader"), P = document.getElementById("pct");
-  const imgs = [...document.images].filter(i => i.getAttribute("src") && !i.closest("#loader") && !i.closest("dialog"));
+  const imgs = [...document.images].filter(i => i.getAttribute("src") && !i.closest("#loader") && !i.closest("dialog") && !i.closest("#galeria"));
   let ok = 0, fin = false, ultimo = performance.now();
   const t0 = ultimo;
   const pinta = () => {
