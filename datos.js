@@ -19,7 +19,7 @@ const ALUMNOS = [
   ["Sold. 2da. Especialista", "José Maria Coc Caal", ["fotos/alumnos/COC_CAAL.png"]],
   ["Sold. 2da. Especialista", "Marvin Enrique Tista Ajanel", ["fotos/alumnos/TISTA_AJANEL.png"]],
   ["Sold. 2da. Especialista", "Gerson Danilo Ramos Lemus", ["fotos/alumnos/RAMOS_LEMUS.png"]],
-  ["Sold. 2da. Especialista", "Brayan Abelino Hernández Guzmán", []],
+  ["Sold. 2da. Especialista", "Brayan Abelino Hernández Guzmán", ["fotos/alumnos/HERNANDEZ_GUZMAN.png"]],
   ["Sold. 2da. Especialista", "Geovany Pa Cac", ["fotos/alumnos/PA_CAC.png"]],
   ["Sargento Primero", "Mynor Leonardo Cho Paau", ["fotos/alumnos/CHO_PAAU.png"]],
   ["Sargento Primero", "Edgar Baudilio Choc Cac", ["fotos/alumnos/EDGAR_CHOC_CAC.png"]],
