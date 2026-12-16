@@ -160,7 +160,7 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
 #premio[open]{animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
 #premio::backdrop{background:#000c;backdrop-filter:blur(14px)}
 #premio figure{position:relative}
-#premio img{display:block;width:100%;max-height:78svh;object-fit:cover}
+#premio video{display:block;width:100%;max-height:78svh;background:#000;object-fit:contain}
 #premio figcaption{text-align:center;padding:16px 56px 22px;border-top:5px solid var(--or)}
 #premio figcaption span{color:var(--or);font-weight:600;text-transform:uppercase}
 #premio h3{margin:4px 0 0;font:800 2rem/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
@@ -208,7 +208,7 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
 <dialog id="visor"><img id="grande" alt="Fotografía ampliada"><div class="ctr"><button id="ant">Anterior</button><button id="cv">Cerrar</button><button id="sig">Siguiente</button></div></dialog>
 <dialog id="premio" aria-label="¡Atrapado!">
   <button id="cp" aria-label="Cerrar">✕</button>
-  <figure><img id="premioImg" src="easter2.jpg" alt="" fetchpriority="low"><figcaption><span>¡Atrapado!</span><h3>El mosquetón fugitivo</h3></figcaption></figure>
+  <figure><video id="premioVid" src="easter2.mp4" poster="easter2.jpg" playsinline controls preload="none"></video><figcaption><span>¡Atrapado!</span><h3>El mosquetón fugitivo</h3></figcaption></figure>
 </dialog>
 <button class="mosq" id="mosq" aria-label="Mosquetón escondido"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="cuerpo"><path d="M20 54V22Q20 9 34 9Q52 9 52 27V38Q52 54 36 54Z" fill="none" stroke="#ff6a00" stroke-width="7" stroke-linejoin="round"/><path d="M20 22V46" fill="none" stroke="#9acd00" stroke-width="5" stroke-linecap="round"/><rect x="14" y="30" width="12" height="9" rx="3" fill="#4b5320"/></g><path class="destello" pathLength="400" d="M20 54V22Q20 9 34 9Q52 9 52 27V38Q52 54 36 54Z"/></svg></button>
 <script src="datos.js"></script>
@@ -378,7 +378,8 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
 (() => {
   const nido = document.getElementById("nido"), mq = document.getElementById("mosq"), dlg = document.getElementById("premio");
   const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const T = 64;
+  const T = 64, vid = document.getElementById("premioVid");
+  const carga = () => { if (vid.preload !== "auto") { vid.preload = "auto"; vid.load(); } };
   let estado = "dormido", fugas = 0, ultima = 0, giro = 0, reloj, cola;
   const centro = () => { const r = mq.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const coloca = (x, y, dur = 0) => { mq.style.setProperty("--d", dur + "s"); mq.style.left = x + "px"; mq.style.top = y + "px"; };
@@ -406,6 +407,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   function huir(px, py, tope) {
     const ahora = performance.now();
     if (ahora - ultima < 250) return;
+    carga();
     ultima = ahora;
     estado = "huyendo";
     mq.classList.add("despierto");
@@ -458,7 +460,10 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
       document.body.append(t); setTimeout(() => t.remove(), 1000);
     }
     mq.classList.add("oculto");
-    setTimeout(() => dlg.showModal(), reducir ? 0 : 650);
+    setTimeout(() => {
+      carga(); dlg.showModal(); vid.currentTime = 0; vid.muted = false;
+      vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
+    }, reducir ? 0 : 650);
   }
   addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse" || reducir || estado === "cansado" || estado === "atrapado") return;
@@ -474,10 +479,10 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     if (reducir || estado === "cansado" || e.detail === 0) atrapar();
     else if (estado !== "atrapado") huir(e.clientX, e.clientY, 7);
   });
-  dlg.addEventListener("close", () => { mq.classList.remove("oculto"); reinicia(); });
+  dlg.addEventListener("close", () => { vid.pause(); mq.classList.remove("oculto"); reinicia(); });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   document.getElementById("cp").onclick = () => dlg.close();
-  document.getElementById("premioImg").onerror = e => e.target.remove();
+  vid.addEventListener("error", () => vid.removeAttribute("controls"));
   addEventListener("scroll", descansa, {passive: true});
   addEventListener("resize", descansa);
   setInterval(descansa, 500);
