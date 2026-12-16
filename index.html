@@ -415,6 +415,19 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   const centro = () => { const r = mq.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const colocaPagina = (x, y, dur = 0) => { mq.style.setProperty("--d", dur + "s"); mq.style.left = x + "px"; mq.style.top = y + "px"; };
   const coloca = (x, y, dur = 0) => colocaPagina(x + scrollX, y + scrollY, dur);
+  /* punto al azar de toda la página, fuera de lo que se ve ahora y fuera de la foto con zoom (ahí el camuflaje de la foto lo esconde demasiado) */
+  const zoomEl = document.getElementById("zoom");
+  function puntoLejano() {
+    const alto = document.documentElement.scrollHeight;
+    const zt = zoomEl ? zoomEl.offsetTop - T : -1, zb = zoomEl ? zoomEl.offsetTop + zoomEl.offsetHeight : -1;
+    let x, y, n = 0;
+    do {
+      x = 20 + Math.random() * (innerWidth - T - 40);
+      y = 90 + Math.random() * Math.max(100, alto - T - 140);
+      n++;
+    } while (n < 60 && ((y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3) || (y > zt && y < zb)));
+    return {x, y};
+  }
   function descansa() {
     if (estado !== "dormido") return;
     const r = nido.getBoundingClientRect();
@@ -447,13 +460,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     fugas++;
     if (oculto) {
       /* fase escondida: salta a cualquier parte de la página, sin pista visible */
-      const alto = document.documentElement.scrollHeight;
-      let x, y, n = 0;
-      do {
-        x = 20 + Math.random() * (innerWidth - T - 40);
-        y = 90 + Math.random() * Math.max(100, alto - T - 140);
-        n++;
-      } while (n < 30 && y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3);
+      const {x, y} = puntoLejano();
       if (fugas >= 2) mq.classList.add("rapido");
       giro += 360 * (fugas % 2 ? -1 : 1);
       mq.style.rotate = giro + "deg";
@@ -465,13 +472,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     const c = k;
     if (c < 2) {
       /* primeras huidas visibles: todavía salta a cualquier parte del sitio, pero con brillo */
-      const alto = document.documentElement.scrollHeight;
-      let x, y, n = 0;
-      do {
-        x = 20 + Math.random() * (innerWidth - T - 40);
-        y = 90 + Math.random() * Math.max(100, alto - T - 140);
-        n++;
-      } while (n < 30 && y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3);
+      const {x, y} = puntoLejano();
       giro += 720;
       mq.style.rotate = giro + "deg";
       colocaPagina(x, y, .7);
@@ -556,13 +557,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     clearTimeout(reloj);
     mq.classList.remove("oculto", "despierto", "cansado", "rapido");
     estado = "huyendo"; fugas = 0;
-    const alto = document.documentElement.scrollHeight;
-    let x, y, n = 0;
-    do {
-      x = 20 + Math.random() * (innerWidth - T - 40);
-      y = 90 + Math.random() * Math.max(100, alto - T - 140);
-      n++;
-    } while (n < 30 && y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3);
+    const {x, y} = puntoLejano();
     colocaPagina(x, y, 0);
     armaReloj(60000);
   }
@@ -604,7 +599,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse" || reducir || estado === "cansado" || estado === "atrapado") return;
     const [cx, cy] = centro();
-    if (Math.hypot(e.clientX - cx, e.clientY - cy) < 120) huir(e.clientX, e.clientY, 7);
+    if (Math.hypot(e.clientX - cx, e.clientY - cy) < 28) huir(e.clientX, e.clientY, 7);
   }, {passive: true});
   mq.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" || reducir || estado === "cansado" || estado === "atrapado") return;
