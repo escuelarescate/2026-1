@@ -133,13 +133,39 @@ body.alerta #sirena{opacity:1}
 #aviso{position:fixed;top:70px;left:50%;translate:-50% -20px;z-index:100;padding:10px 22px;border:2px solid var(--or);border-radius:999px;background:#000d;color:#fff;font:800 1.2rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s,translate .4s}
 body.alerta #aviso{opacity:1;translate:-50% 0}
 @media(prefers-reduced-motion:reduce){#sirena::before{animation:none;inset:0;background:#ff6a0033}}
-#susto{position:fixed;top:50%;left:50%;z-index:99;width:min(80vw,520px);max-height:70svh;object-fit:contain;translate:-50% -50%;border:4px solid var(--or);border-radius:16px;box-shadow:0 0 60px #ff1a1a;opacity:0;pointer-events:none}
-body.alerta #susto{animation:parpadeo .55s steps(1) infinite}
-@keyframes parpadeo{
-  0%{opacity:1;rotate:-3deg}
-  50%{opacity:0;rotate:3deg}
-}
+#susto{position:fixed;top:50%;left:50%;z-index:99;width:min(92vw,900px);max-height:86svh;object-fit:contain;translate:-50% -50%;border:4px solid var(--or);border-radius:16px;box-shadow:0 0 60px #ff1a1a;opacity:0;pointer-events:none}
+body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
+@keyframes parpadeo{0%,55%{opacity:1;rotate:-2deg}70%,90%{opacity:0;rotate:2deg}100%{opacity:1;rotate:-2deg}}
 @media(prefers-reduced-motion:reduce){body.alerta #susto{animation:none;opacity:1}}
+/* easter egg 2: el mosquetón fugitivo */
+#nido{height:96px;margin-top:40px}
+.mosq{position:fixed;z-index:6;left:-200px;top:-200px;width:64px;height:64px;padding:0;border-radius:50%;background:none;cursor:pointer;touch-action:manipulation;transition:left var(--d,0s) cubic-bezier(.2,.9,.25,1),top var(--d,0s) cubic-bezier(.2,.9,.25,1),rotate var(--d,0s) ease-out,opacity .4s}
+.mosq:hover,.mosq:focus-visible{outline:none}
+.mosq svg{display:block;width:100%;height:100%;overflow:visible}
+.mosq .cuerpo{opacity:.14;transition:opacity .4s}
+.mosq.despierto .cuerpo{opacity:1;filter:drop-shadow(0 0 8px #ff6a00aa)}
+.mosq .destello{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:16 400;stroke-dashoffset:416;animation:destello 5s ease-in-out infinite}
+.mosq.despierto .destello{display:none}
+@keyframes destello{0%{stroke-dashoffset:416;opacity:0}4%{opacity:.9}20%{stroke-dashoffset:-16;opacity:.9}24%,100%{stroke-dashoffset:-16;opacity:0}}
+.mosq.cansado{animation:tiembla .5s ease-in-out infinite}
+@keyframes tiembla{50%{translate:0 5px}}
+.mosq.oculto{opacity:0;pointer-events:none}
+.estela{position:fixed;z-index:5;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ff6a00;pointer-events:none;animation:apaga .7s ease-out forwards}
+@keyframes apaga{to{opacity:0;scale:.1}}
+.chispa{position:fixed;z-index:7;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#ff9a3d;box-shadow:0 0 10px #ff6a00;pointer-events:none;animation:chispa .8s ease-out forwards}
+@keyframes chispa{to{translate:var(--dx) var(--dy);opacity:0}}
+.atrapado{position:fixed;z-index:8;translate:-50% -50%;color:#fff;font:800 2.4rem "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-shadow:0 0 14px #ff6a00;pointer-events:none;animation:sube 1s ease-out forwards}
+@keyframes sube{to{translate:-50% -190%;opacity:0}}
+#premio{width:min(92vw,620px);max-height:96svh;padding:0;border:0;border-radius:24px;overflow:auto;background:#0b0c0a;color:#fff;box-shadow:0 0 0 2px var(--or),0 30px 90px #000}
+#premio[open]{animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+#premio::backdrop{background:#000c;backdrop-filter:blur(14px)}
+#premio figure{position:relative}
+#premio img{display:block;width:100%;max-height:78svh;object-fit:cover}
+#premio figcaption{text-align:center;padding:16px 56px 22px;border-top:5px solid var(--or)}
+#premio figcaption span{color:var(--or);font-weight:600;text-transform:uppercase}
+#premio h3{margin:4px 0 0;font:800 2rem/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+#cp{position:absolute;top:12px;right:12px;z-index:1;width:44px;height:44px;padding:0;text-align:center;border-radius:50%;background:#000a;color:#fff;font-size:1.5rem}
+@media(prefers-reduced-motion:reduce){.mosq .destello{display:none}.mosq.cansado,.estela,.chispa{animation:none}}
 </style>
 </head>
 <body class="cargando">
@@ -170,6 +196,7 @@ body.alerta #susto{animation:parpadeo .55s steps(1) infinite}
 <section id="alumnos"><h2>Alumnos</h2>
   <input id="buscar" type="search" placeholder="Buscar por nombre o grado" aria-label="Buscar alumno">
   <div class="grid" id="lista"></div>
+  <div id="nido" aria-hidden="true"></div>
 </section>
 </main>
 <dialog id="ficha" aria-labelledby="nombre">
@@ -179,6 +206,11 @@ body.alerta #susto{animation:parpadeo .55s steps(1) infinite}
   <button id="fa" aria-label="Alumno anterior">‹</button><button id="fs" aria-label="Alumno siguiente">›</button>
 </dialog>
 <dialog id="visor"><img id="grande" alt="Fotografía ampliada"><div class="ctr"><button id="ant">Anterior</button><button id="cv">Cerrar</button><button id="sig">Siguiente</button></div></dialog>
+<dialog id="premio" aria-label="¡Atrapado!">
+  <button id="cp" aria-label="Cerrar">✕</button>
+  <figure><img id="premioImg" src="easter2.jpg" alt="" fetchpriority="low"><figcaption><span>¡Atrapado!</span><h3>El mosquetón fugitivo</h3></figcaption></figure>
+</dialog>
+<button class="mosq" id="mosq" aria-label="Mosquetón escondido"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="cuerpo"><path d="M20 54V22Q20 9 34 9Q52 9 52 27V38Q52 54 36 54Z" fill="none" stroke="#ff6a00" stroke-width="7" stroke-linejoin="round"/><path d="M20 22V46" fill="none" stroke="#9acd00" stroke-width="5" stroke-linecap="round"/><rect x="14" y="30" width="12" height="9" rx="3" fill="#4b5320"/></g><path class="destello" pathLength="400" d="M20 54V22Q20 9 34 9Q52 9 52 27V38Q52 54 36 54Z"/></svg></button>
 <script src="datos.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -339,6 +371,117 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     k = tecla === sec[k] ? k + 1 : (tecla === sec[0] ? 1 : 0);
     if (k === sec.length) { k = 0; activar(); }
   });
+})();
+</script>
+<script>
+/* easter egg 2: el mosquetón fugitivo */
+(() => {
+  const nido = document.getElementById("nido"), mq = document.getElementById("mosq"), dlg = document.getElementById("premio");
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const T = 64;
+  let estado = "dormido", fugas = 0, ultima = 0, giro = 0, reloj, cola;
+  const centro = () => { const r = mq.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const coloca = (x, y, dur = 0) => { mq.style.setProperty("--d", dur + "s"); mq.style.left = x + "px"; mq.style.top = y + "px"; };
+  function descansa() {
+    if (estado !== "dormido") return;
+    const r = nido.getBoundingClientRect();
+    coloca(r.right - T - 12, r.top + 8);
+  }
+  function punto(x, y) {
+    const p = document.createElement("i");
+    p.className = "estela"; p.style.left = x + "px"; p.style.top = y + "px";
+    document.body.append(p); setTimeout(() => p.remove(), 700);
+  }
+  function estela(dur) {
+    if (reducir) return;
+    cancelAnimationFrame(cola);
+    const fin = performance.now() + dur * 1000; let ult = 0;
+    const paso = t => {
+      if (t - ult > 32) { ult = t; const [x, y] = centro(); punto(x, y); }
+      if (t < fin) cola = requestAnimationFrame(paso);
+    };
+    cola = requestAnimationFrame(paso);
+  }
+  function armaReloj(ms) { clearTimeout(reloj); reloj = setTimeout(vuelve, ms); }
+  function huir(px, py, tope) {
+    const ahora = performance.now();
+    if (ahora - ultima < 250) return;
+    ultima = ahora;
+    estado = "huyendo";
+    mq.classList.add("despierto");
+    const c = fugas++;
+    const diag = Math.hypot(innerWidth, innerHeight);
+    const lejos = Math.max(150, diag * .45 * (1 - c / 8));
+    const rango = Math.max(200, diag * .7 * (1 - c / 9));
+    const [cx, cy] = centro();
+    let mejor = null; const buenos = [];
+    for (let i = 0; i < 40; i++) {
+      const x = 20 + Math.random() * (innerWidth - T - 40), y = 70 + Math.random() * (innerHeight - T - 100);
+      const dp = Math.hypot(x + T / 2 - px, y + T / 2 - py), dc = Math.hypot(x + T / 2 - cx, y + T / 2 - cy);
+      if (!mejor || dp > mejor.dp) mejor = {x, y, dp};
+      if (dp >= lejos && dc <= rango) buenos.push({x, y});
+    }
+    const d = buenos.length ? buenos[(Math.random() * buenos.length) | 0] : mejor;
+    const dur = .3 + c * .14;
+    giro += 360 * (c % 2 ? -1 : 1) * (c < 3 ? 2 : 1);
+    mq.style.rotate = giro + "deg";
+    coloca(d.x, d.y, dur);
+    estela(dur);
+    armaReloj(6000);
+    if (fugas >= tope) setTimeout(() => { if (estado === "huyendo") { estado = "cansado"; mq.classList.add("cansado"); armaReloj(9000); } }, dur * 1000);
+  }
+  function reinicia() {
+    clearTimeout(reloj);
+    estado = "dormido"; fugas = 0; giro = 0;
+    mq.classList.remove("despierto", "cansado");
+    mq.style.setProperty("--d", "0s"); mq.style.rotate = "0deg";
+    descansa();
+  }
+  function vuelve() {
+    if (estado === "atrapado") return;
+    mq.classList.add("oculto");
+    setTimeout(() => { reinicia(); mq.classList.remove("oculto"); }, 500);
+  }
+  function atrapar() {
+    if (estado === "atrapado") return;
+    estado = "atrapado"; clearTimeout(reloj);
+    const [x, y] = centro();
+    if (!reducir) {
+      for (let i = 0; i < 14; i++) {
+        const q = document.createElement("i"), a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 70;
+        q.className = "chispa"; q.style.left = x + "px"; q.style.top = y + "px";
+        q.style.setProperty("--dx", Math.cos(a) * r + "px"); q.style.setProperty("--dy", Math.sin(a) * r + "px");
+        document.body.append(q); setTimeout(() => q.remove(), 800);
+      }
+      const t = document.createElement("b");
+      t.className = "atrapado"; t.textContent = "¡Atrapado!"; t.style.left = x + "px"; t.style.top = y + "px";
+      document.body.append(t); setTimeout(() => t.remove(), 1000);
+    }
+    mq.classList.add("oculto");
+    setTimeout(() => dlg.showModal(), reducir ? 0 : 650);
+  }
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse" || reducir || estado === "cansado" || estado === "atrapado") return;
+    const [cx, cy] = centro();
+    if (Math.hypot(e.clientX - cx, e.clientY - cy) < 120) huir(e.clientX, e.clientY, 7);
+  }, {passive: true});
+  mq.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" || reducir || estado === "cansado" || estado === "atrapado") return;
+    huir(e.clientX, e.clientY, 5);
+  });
+  mq.addEventListener("click", e => {
+    if (performance.now() - ultima < 450) return;
+    if (reducir || estado === "cansado" || e.detail === 0) atrapar();
+    else if (estado !== "atrapado") huir(e.clientX, e.clientY, 7);
+  });
+  dlg.addEventListener("close", () => { mq.classList.remove("oculto"); reinicia(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  document.getElementById("cp").onclick = () => dlg.close();
+  document.getElementById("premioImg").onerror = e => e.target.remove();
+  addEventListener("scroll", descansa, {passive: true});
+  addEventListener("resize", descansa);
+  setInterval(descansa, 500);
+  descansa();
 })();
 </script>
 </body>
