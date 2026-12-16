@@ -380,6 +380,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const T = 64, vid = document.getElementById("premioVid");
   const carga = () => { if (vid.preload !== "auto") { vid.preload = "auto"; vid.load(); } };
+  const FASE = 5;
   let estado = "dormido", fugas = 0, ultima = 0, giro = 0, reloj, cola;
   const centro = () => { const r = mq.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const colocaPagina = (x, y, dur = 0) => { mq.style.setProperty("--d", dur + "s"); mq.style.left = x + "px"; mq.style.top = y + "px"; };
@@ -411,8 +412,42 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     carga();
     ultima = ahora;
     estado = "huyendo";
+    const oculto = fugas < FASE;
+    const k = fugas - FASE;
+    fugas++;
+    if (oculto) {
+      /* fase escondida: salta a cualquier parte de la página, sin pista visible */
+      const alto = document.documentElement.scrollHeight;
+      let x, y, n = 0;
+      do {
+        x = 20 + Math.random() * (innerWidth - T - 40);
+        y = 90 + Math.random() * Math.max(100, alto - T - 140);
+        n++;
+      } while (n < 30 && y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3);
+      giro += 360 * (fugas % 2 ? -1 : 1);
+      mq.style.rotate = giro + "deg";
+      colocaPagina(x, y, .7);
+      armaReloj(60000);
+      return;
+    }
     mq.classList.add("despierto");
-    const c = fugas++;
+    const c = k;
+    if (c < 2) {
+      /* primeras huidas visibles: todavía salta a cualquier parte del sitio, pero con brillo */
+      const alto = document.documentElement.scrollHeight;
+      let x, y, n = 0;
+      do {
+        x = 20 + Math.random() * (innerWidth - T - 40);
+        y = 90 + Math.random() * Math.max(100, alto - T - 140);
+        n++;
+      } while (n < 30 && y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3);
+      giro += 720;
+      mq.style.rotate = giro + "deg";
+      colocaPagina(x, y, .7);
+      estela(.7);
+      armaReloj(60000);
+      return;
+    }
     const diag = Math.hypot(innerWidth, innerHeight);
     const lejos = Math.max(150, diag * .45 * (1 - c / 8));
     const rango = Math.max(200, diag * .7 * (1 - c / 9));
@@ -425,24 +460,13 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
       if (dp >= lejos && dc <= rango) buenos.push({x, y});
     }
     const d = buenos.length ? buenos[(Math.random() * buenos.length) | 0] : mejor;
-    let dur = .3 + c * .14, lejano = null;
-    const techo = scrollY - innerHeight * 1.2;
-    if (c === 0 && techo > 150) {
-      lejano = {x: 20 + Math.random() * (innerWidth - T - 40), y: 90 + Math.random() * Math.min(innerHeight * .6, techo - 90)};
-      dur = .7;
-    }
+    const dur = .3 + c * .14;
     giro += 360 * (c % 2 ? -1 : 1) * (c < 3 ? 2 : 1);
     mq.style.rotate = giro + "deg";
-    if (lejano) {
-      colocaPagina(lejano.x, lejano.y, dur);
-      const t = document.createElement("b");
-      t.className = "atrapado"; t.textContent = "¡Se escapó hacia arriba!";
-      t.style.left = "50%"; t.style.top = "45%"; t.style.fontSize = "1.8rem";
-      document.body.append(t); setTimeout(() => t.remove(), 1000);
-    } else coloca(d.x, d.y, dur);
+    coloca(d.x, d.y, dur);
     estela(dur);
-    armaReloj(lejano ? 30000 : 6000);
-    if (fugas >= tope) setTimeout(() => { if (estado === "huyendo") { estado = "cansado"; mq.classList.add("cansado"); armaReloj(9000); } }, dur * 1000);
+    armaReloj(6000);
+    if (c + 1 >= tope) setTimeout(() => { if (estado === "huyendo") { estado = "cansado"; mq.classList.add("cansado"); armaReloj(9000); } }, dur * 1000);
   }
   function reinicia() {
     clearTimeout(reloj);
