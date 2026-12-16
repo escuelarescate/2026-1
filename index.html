@@ -145,6 +145,7 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
 .mosq .cuerpo{opacity:.035;transition:opacity .4s}
 .mosq.despierto .cuerpo{opacity:1;filter:drop-shadow(0 0 8px #ff6a00aa)}
 .mosq .destello{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:16 400;stroke-dashoffset:416;animation:destello 5s ease-in-out infinite}
+.mosq.rapido .destello{animation-duration:1.5s}
 .mosq.despierto .destello{display:none}
 @keyframes destello{0%{stroke-dashoffset:416;opacity:0}4%{opacity:.3}20%{stroke-dashoffset:-16;opacity:.3}24%,100%{stroke-dashoffset:-16;opacity:0}}
 .mosq.cansado{animation:tiembla .5s ease-in-out infinite}
@@ -164,6 +165,25 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
 #premio figcaption{width:0;min-width:100%;text-align:center;padding:16px 20px 20px;border-top:5px solid var(--or)}
 #premio figcaption span{color:var(--or);font-weight:600;text-transform:uppercase}
 #premio h3{margin:4px 0 0;font:800 2rem/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+/* trivia del mosquetón: ordenar los 8 pasos del SCI */
+#trivia{width:min(94vw,560px);max-height:96svh;padding:0;border:0;border-radius:24px;overflow:auto;background:#0b0c0a;color:#fff;box-shadow:0 0 0 2px var(--or),0 30px 90px #000}
+#trivia[open]{animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+#trivia::backdrop{background:#000d;backdrop-filter:blur(14px)}
+#trivia .tv{padding:22px 18px 20px}
+#trivia h3{margin:0 0 4px;font:800 1.9rem/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-align:center}
+#trivia h3 span{color:var(--or)}
+#trivia .sub{margin:0 0 14px;text-align:center;color:#aab;font-size:.92rem}
+#triviaLista{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#triviaLista li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:#17190f;border:1px solid #ffffff1f;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;user-select:none;-webkit-user-select:none}
+#triviaLista li.sel{border-color:var(--or);background:#2a1a0a;transform:scale(1.02)}
+#triviaLista .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#000;font-weight:800;font-size:.9rem}
+#triviaLista .t{flex:1;font-size:.95rem;line-height:1.25}
+#triviaLista button{flex:none;width:34px;height:34px;border-radius:9px;border:1px solid #ffffff2e;background:#0006;color:#fff;font-size:.9rem;cursor:pointer;touch-action:manipulation}
+#triviaLista button:disabled{opacity:.25;cursor:default}
+#triviaBtn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:var(--or);color:#000;font:800 1.25rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#triviaMsg{min-height:1.4em;margin:10px 0 0;text-align:center;font-weight:700;color:#ff8a3a}
+#trivia.mal{animation:tiembla .4s ease-in-out 2}
+#cpt{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:1rem;cursor:pointer}
 #cp{position:absolute;top:12px;right:12px;z-index:1;width:44px;height:44px;padding:0;text-align:center;border-radius:50%;background:#000a;color:#fff;font-size:1.5rem}
 @media(prefers-reduced-motion:reduce){.mosq .destello{display:none}.mosq.cansado,.estela,.chispa{animation:none}}
 </style>
@@ -206,6 +226,16 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
   <button id="fa" aria-label="Alumno anterior">‹</button><button id="fs" aria-label="Alumno siguiente">›</button>
 </dialog>
 <dialog id="visor"><img id="grande" alt="Fotografía ampliada"><div class="ctr"><button id="ant">Anterior</button><button id="cv">Cerrar</button><button id="sig">Siguiente</button></div></dialog>
+<dialog id="trivia" aria-label="Trivia SCI">
+  <button id="cpt" aria-label="Cerrar">✕</button>
+  <div class="tv">
+    <h3>Trivia <span>SCI</span></h3>
+    <p class="sub">Ordena los 8 pasos del Sistema de Comando de Incidentes. Toca dos para intercambiarlos o usa las flechas.</p>
+    <ol id="triviaLista"></ol>
+    <button id="triviaBtn">¡Voy a tener suerte!</button>
+    <p id="triviaMsg" role="status"></p>
+  </div>
+</dialog>
 <dialog id="premio" aria-label="¡Atrapado!">
   <button id="cp" aria-label="Cerrar">✕</button>
   <figure><video id="premioVid" src="easter2.mp4" poster="easter2.jpg" playsinline muted loop preload="none"></video><figcaption><h3>TE CHACHÉ PLANCHÍN!!!!</h3></figcaption></figure>
@@ -424,6 +454,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
         y = 90 + Math.random() * Math.max(100, alto - T - 140);
         n++;
       } while (n < 30 && y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3);
+      if (fugas >= 2) mq.classList.add("rapido");
       giro += 360 * (fugas % 2 ? -1 : 1);
       mq.style.rotate = giro + "deg";
       colocaPagina(x, y, .7);
@@ -471,7 +502,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   function reinicia() {
     clearTimeout(reloj);
     estado = "dormido"; fugas = 0; giro = 0;
-    mq.classList.remove("despierto", "cansado");
+    mq.classList.remove("despierto", "cansado", "rapido");
     mq.style.setProperty("--d", "0s"); mq.style.rotate = "0deg";
     descansa();
   }
@@ -480,6 +511,76 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     mq.classList.add("oculto");
     setTimeout(() => { reinicia(); mq.classList.remove("oculto"); }, 500);
   }
+  /* 8 pasos del SCI, en el orden correcto. Editar aquí si el manual del curso difiere. */
+  const PASOS = [
+    "Informar a su base de su arribo a la escena",
+    "Asumir el mando y establecer el Puesto de Comando",
+    "Evaluar la situación",
+    "Establecer un perímetro de seguridad",
+    "Establecer sus objetivos y tácticas",
+    "Determinar las estrategias",
+    "Determinar la necesidad de recursos y posibles instalaciones",
+    "Preparar la información para transferir el mando"
+  ];
+  const tv = document.getElementById("trivia"), lista = document.getElementById("triviaLista"), msg = document.getElementById("triviaMsg");
+  let orden = [], sel = -1, ganado = false, juzgado = false;
+  function pintaTrivia() {
+    lista.replaceChildren();
+    orden.forEach((p, i) => {
+      const li = document.createElement("li");
+      if (i === sel) li.className = "sel";
+      const n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+      const t = document.createElement("span"); t.className = "t"; t.textContent = PASOS[p];
+      const up = document.createElement("button"); up.textContent = "▲"; up.setAttribute("aria-label", "Subir"); up.disabled = i === 0;
+      const dn = document.createElement("button"); dn.textContent = "▼"; dn.setAttribute("aria-label", "Bajar"); dn.disabled = i === orden.length - 1;
+      const mueve = (a, b) => { [orden[a], orden[b]] = [orden[b], orden[a]]; sel = -1; msg.textContent = ""; pintaTrivia(); };
+      up.onclick = e => { e.stopPropagation(); mueve(i, i - 1); };
+      dn.onclick = e => { e.stopPropagation(); mueve(i, i + 1); };
+      li.onclick = () => {
+        msg.textContent = "";
+        if (sel < 0) sel = i;
+        else if (sel === i) sel = -1;
+        else { mueve(sel, i); return; }
+        pintaTrivia();
+      };
+      li.append(n, t, up, dn); lista.append(li);
+    });
+  }
+  function abreTrivia() {
+    do { orden = PASOS.map((_, i) => i).sort(() => Math.random() - .5); } while (orden.every((p, i) => p === i));
+    sel = -1; ganado = false; juzgado = false; msg.textContent = "";
+    tv.classList.remove("mal"); pintaTrivia(); tv.showModal();
+  }
+  function pierde() {
+    /* el mosquetón se vuelve a perder: reinicia el ciclo escondido en algún punto de la página */
+    clearTimeout(reloj);
+    mq.classList.remove("oculto", "despierto", "cansado", "rapido");
+    estado = "huyendo"; fugas = 0;
+    const alto = document.documentElement.scrollHeight;
+    let x, y, n = 0;
+    do {
+      x = 20 + Math.random() * (innerWidth - T - 40);
+      y = 90 + Math.random() * Math.max(100, alto - T - 140);
+      n++;
+    } while (n < 30 && y > scrollY - innerHeight * .3 && y < scrollY + innerHeight * 1.3);
+    colocaPagina(x, y, 0);
+    armaReloj(60000);
+  }
+  document.getElementById("triviaBtn").onclick = () => {
+    if (juzgado) return;
+    juzgado = true;
+    if (orden.every((p, i) => p === i)) {
+      ganado = true; msg.textContent = "¡CORRECTO! Te ganaste el premio.";
+      setTimeout(() => { tv.close(); carga(); dlg.showModal(); vid.muted = true; vid.currentTime = 0; vid.play().catch(() => {}); }, 900);
+    } else {
+      msg.textContent = "¡Perdiste tu oportunidad! El mosquetón se escapó otra vez…";
+      tv.classList.add("mal");
+      setTimeout(() => tv.close(), 1700);
+    }
+  };
+  tv.addEventListener("close", () => { if (!ganado) pierde(); });
+  tv.addEventListener("click", e => { if (e.target === tv) tv.close(); });
+  document.getElementById("cpt").onclick = () => tv.close();
   function atrapar() {
     if (estado === "atrapado") return;
     estado = "atrapado"; clearTimeout(reloj);
@@ -497,8 +598,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     }
     mq.classList.add("oculto");
     setTimeout(() => {
-      carga(); dlg.showModal(); vid.muted = true; vid.currentTime = 0;
-      vid.play().catch(() => {});
+      carga(); abreTrivia();
     }, reducir ? 0 : 650);
   }
   addEventListener("pointermove", e => {
