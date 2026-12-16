@@ -465,7 +465,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
       giro += 360 * (fugas % 2 ? -1 : 1);
       mq.style.rotate = giro + "deg";
       colocaPagina(x, y, .7);
-      armaReloj(60000);
+      armaReloj(120000);
       return;
     }
     mq.classList.add("despierto");
@@ -559,7 +559,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     estado = "huyendo"; fugas = 0;
     const {x, y} = puntoLejano();
     colocaPagina(x, y, 0);
-    armaReloj(60000);
+    armaReloj(120000);
   }
   document.getElementById("triviaBtn").onclick = () => {
     if (juzgado) return;
