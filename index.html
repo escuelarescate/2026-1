@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Curso Especializado de Rescate, Promoción I-2026</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#d9dad5;--card:#c8cabf;--ink:#151613;--mute:#4c4f46;--or:#ff6a00;--olive:#4b5320}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161714;--card:#24261f;--ink:#eceee6;--mute:#a4a79b}}
+:root{color-scheme:dark;--bg:#d9dad5;--card:#c8cabf;--ink:#151613;--mute:#4c4f46;--or:#ff6a00;--olive:#4b5320;--bg:#161714;--card:#24261f;--ink:#eceee6;--mute:#a4a79b}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
@@ -288,7 +289,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   const sc = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     pr.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
-    sig.classList.toggle("ver", scrollY > innerHeight * .15 && scrollY < max - 240);
+    sig.classList.toggle("ver", scrollY > innerHeight * .15 && document.getElementById("alumnos").getBoundingClientRect().top > innerHeight * .55);
   };
   addEventListener("scroll", sc, {passive: true});
   addEventListener("resize", sc);
