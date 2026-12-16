@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Curso Especializado de Rescate, Promoción I-2026</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#d9dad5;--card:#c8cabf;--ink:#151613;--mute:#4c4f46;--or:#ff6a00;--olive:#4b5320}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161714;--card:#24261f;--ink:#eceee6;--mute:#a4a79b}}
+:root{color-scheme:dark;--or:#ff6a00;--olive:#4b5320;--bg:#161714;--card:#24261f;--ink:#eceee6;--mute:#a4a79b}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
@@ -41,7 +42,7 @@ dialog h3{margin:12px 0}
 header{position:sticky;top:0;z-index:0;clip-path:none}
 main{position:relative;z-index:1;background:var(--bg)}
 header>*{translate:0 calc(var(--h,0) * -80px);scale:calc(1 - var(--h,0) * .25);opacity:calc(1 - var(--h,0))}
-#curso p{font:800 clamp(2rem,5vw,3.8rem)/1.15 "Barlow Condensed",Impact,sans-serif;min-height:50svh}
+#curso p{font:800 clamp(2rem,5vw,3.8rem)/1.15 "Barlow Condensed",Impact,sans-serif;min-height:18svh}
 #curso p span{opacity:.15;transition:opacity .2s}#curso p span.on{opacity:1}
 #galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}
 #galeria>button{flex:0 0 min(85%,680px);scroll-snap-align:center;aspect-ratio:16/10;border-radius:22px}
@@ -101,6 +102,44 @@ body.cargando{overflow:hidden}
 @keyframes giro{to{rotate:1turn}}
 @keyframes pulso{50%{scale:1.07}}
 @media(prefers-reduced-motion:reduce){#loader .aro::before,#loader .mand{animation:none}#loader .sup{rotate:12deg}#loader .inf{rotate:-12deg}}
+/* aviso para deslizar */
+header{padding:70px 20px 110px}
+header img{width:min(62vw,300px,26svh)}
+h1{font-size:clamp(2.4rem,min(10vw,10.5svh),7.5rem)}
+.baja{position:fixed;z-index:3;inset:auto 0 max(16px,env(safe-area-inset-bottom)) 0;margin:auto;width:fit-content;display:grid;justify-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.baja span{color:var(--or)}
+.baja i{width:26px;height:44px;border:2px solid #fff;border-radius:14px;position:relative}
+.baja i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--or);animation:rueda 1.6s ease-in-out infinite}
+.baja::after{content:"";width:10px;height:10px;border:solid var(--or);border-width:0 3px 3px 0;rotate:45deg;animation:flecha 1.6s ease-in-out infinite}
+header>.baja{translate:none;scale:none;opacity:calc(1 - var(--h,0) * 10)}
+@keyframes rueda{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:0 16px}}
+@keyframes flecha{0%,100%{translate:0 0;opacity:.4}50%{translate:0 6px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.baja i::after,.baja::after{animation:none}}
+/* guías de navegación */
+#prog{position:fixed;inset:0 0 auto;height:4px;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:4}
+.sigue{position:fixed;left:50%;translate:-50% 0;bottom:max(16px,env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;padding:9px 20px;border:1px solid var(--or);border-radius:999px;background:#000d;color:#fff;font:800 1rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .4s}
+.sigue.ver{opacity:1;pointer-events:auto}
+.sigue i{width:9px;height:9px;margin:-3px 0 0 12px;border:solid var(--or);border-width:0 3px 3px 0;rotate:45deg;animation:flecha 1.6s ease-in-out infinite}
+.carr{position:relative}
+.flecha{position:absolute;top:50%;translate:0 -50%;z-index:1;width:48px;height:48px;padding:0;border-radius:50%;background:#000b;color:#fff;font-size:1.9rem;line-height:1;text-align:center}
+#gizq{left:10px}#gder{right:10px}
+@media(hover:none){.flecha{display:none}}
+#cuenta{margin-top:14px;text-align:center;color:var(--mute);font:800 1.15rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.sigue i{animation:none}}
+/* easter egg: modo alarma */
+#sirena{position:fixed;inset:0;z-index:98;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+#sirena::before{content:"";position:absolute;inset:-75%;background:conic-gradient(#ff6a0088 0 40deg,transparent 40deg 180deg,#ff1a1a77 180deg 220deg,transparent 220deg);animation:giro 2s linear infinite}
+body.alerta #sirena{opacity:1}
+#aviso{position:fixed;top:70px;left:50%;translate:-50% -20px;z-index:100;padding:10px 22px;border:2px solid var(--or);border-radius:999px;background:#000d;color:#fff;font:800 1.2rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s,translate .4s}
+body.alerta #aviso{opacity:1;translate:-50% 0}
+@media(prefers-reduced-motion:reduce){#sirena::before{animation:none;inset:0;background:#ff6a0033}}
+#susto{position:fixed;top:50%;left:50%;z-index:99;width:min(80vw,520px);max-height:70svh;object-fit:contain;translate:-50% -50%;border:4px solid var(--or);border-radius:16px;box-shadow:0 0 60px #ff1a1a;opacity:0;pointer-events:none}
+body.alerta #susto{animation:parpadeo .55s steps(1) infinite}
+@keyframes parpadeo{
+  0%{opacity:1;rotate:-3deg}
+  50%{opacity:0;rotate:3deg}
+}
+@media(prefers-reduced-motion:reduce){body.alerta #susto{animation:none;opacity:1}}
 </style>
 </head>
 <body class="cargando">
@@ -115,16 +154,19 @@ body.cargando{overflow:hidden}
 <rect x="168" y="90" width="22" height="20" rx="4" fill="#0b0c0a"/><rect x="172" y="95" width="14" height="10" rx="2" fill="#ff7a12"/>
 <circle cx="102" cy="100" r="8" fill="#ff7a12" stroke="#0b0c0a" stroke-width="3"/>
 </svg></div><b id="pct">0%</b><span>Preparando el rescate</span></div>
+<div id="prog"></div>
+<button class="sigue" aria-label="Seguir bajando"><span>Sigue bajando</span><i></i></button>
 <nav><a href="#zoom">Curso</a><a href="#fotos">Fotos</a><a href="#alumnos">Alumnos</a></nav>
 <header>
   <img src="escudo.png" alt="Escudo de la Escuela Rescatista Militar">
   <h1><span>Curso especializado</span> <span>de rescate</span></h1>
   <p>Promoción I-2026</p>
+  <a class="baja" href="#zoom" aria-label="Desliza para ver más"><span>Desliza</span><i></i></a>
 </header>
 <main>
 <div id="zoom"><div><img src="foto-grupal.jpg" alt="Foto grupal de la promoción"></div></div>
 <section id="curso"><h2>El curso</h2><p>Del 16 de noviembre al 15 de diciembre de 2026 se desarrolló el Curso Especializado de Rescate: una preparación integral para responder donde cada minuto cuenta. Entre estructuras colapsadas, vehículos siniestrados y escenarios acuáticos, los participantes fortalecieron su técnica, resistencia y trabajo en equipo para localizar, proteger y salvar vidas.</p></section>
-<section id="fotos"><h2>Fotografías</h2><div class="grid" id="galeria"></div></section>
+<section id="fotos"><h2>Fotografías</h2><div class="carr"><div class="grid" id="galeria"></div><button class="flecha" id="gizq" aria-label="Foto anterior">‹</button><button class="flecha" id="gder" aria-label="Foto siguiente">›</button></div><p id="cuenta"></p></section>
 <section id="alumnos"><h2>Alumnos</h2>
   <input id="buscar" type="search" placeholder="Buscar por nombre o grado" aria-label="Buscar alumno">
   <div class="grid" id="lista"></div>
@@ -212,7 +254,7 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
 <script>
 (() => {
   const L = document.getElementById("loader"), P = document.getElementById("pct");
-  const imgs = [...document.images].filter(i => i.getAttribute("src") && !i.closest("#loader") && !i.closest("dialog"));
+  const imgs = [...document.images].filter(i => i.getAttribute("src") && !i.closest("#loader") && !i.closest("dialog") && !i.closest("#galeria"));
   let ok = 0, fin = false, ultimo = performance.now();
   const t0 = ultimo;
   const pinta = () => {
@@ -243,6 +285,60 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   if (!imgs.length) cerrar();
   setInterval(() => { if (!fin && performance.now() - ultimo > 10000) cerrar(); }, 1000);
   setTimeout(cerrar, 90000);
+})();
+</script>
+<script>
+(() => {
+  const g = document.getElementById("galeria"), c = document.getElementById("cuenta");
+  const paso = () => (g.children[0] ? g.children[0].offsetWidth : 300) + 14;
+  const cuenta = () => {
+    const n = g.children.length;
+    c.textContent = n && g.querySelector("img") ? (Math.min(n, Math.round(g.scrollLeft / paso()) + 1)) + " / " + n + "  ·  desliza →" : "";
+  };
+  document.getElementById("gizq").onclick = () => g.scrollBy({left: -paso(), behavior: "smooth"});
+  document.getElementById("gder").onclick = () => g.scrollBy({left: paso(), behavior: "smooth"});
+  g.addEventListener("scroll", cuenta, {passive: true});
+  cuenta();
+  const sig = document.querySelector(".sigue"), pr = document.getElementById("prog");
+  sig.onclick = () => scrollBy({top: innerHeight * .8, behavior: "smooth"});
+  const sc = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    pr.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    sig.classList.toggle("ver", scrollY > innerHeight * .15 && document.getElementById("alumnos").getBoundingClientRect().top > innerHeight * .55);
+  };
+  addEventListener("scroll", sc, {passive: true});
+  addEventListener("resize", sc);
+  sc();
+})();
+</script>
+<script>
+/* easter egg: toca el escudo 5 veces o usa el código Konami */
+(() => {
+  const FOTO = "easter.jpg"; // <-- pon aquí el nombre de la foto
+  const sir = document.createElement("div"), av = document.createElement("div"), foto = new Image();
+  sir.id = "sirena"; av.id = "aviso"; av.setAttribute("role", "status");
+  foto.id = "susto"; foto.alt = ""; foto.src = FOTO;
+  document.body.append(sir, foto, av);
+  let t;
+  function activar() {
+    clearTimeout(t);
+    document.body.classList.add("alerta");
+    av.textContent = "¡Modo rescate activado! Cada minuto cuenta.";
+    navigator.vibrate?.([200, 100, 200]);
+    t = setTimeout(() => document.body.classList.remove("alerta"), 7000);
+  }
+  let taps = 0, tt;
+  document.querySelector("header img").addEventListener("click", () => {
+    taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1200);
+    if (taps >= 5) { taps = 0; activar(); }
+  });
+  const sec = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+  let k = 0;
+  addEventListener("keydown", e => {
+    const tecla = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    k = tecla === sec[k] ? k + 1 : (tecla === sec[0] ? 1 : 0);
+    if (k === sec.length) { k = 0; activar(); }
+  });
 })();
 </script>
 </body>
