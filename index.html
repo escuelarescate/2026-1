@@ -139,14 +139,14 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){body.alerta #susto{animation:none;opacity:1}}
 /* easter egg 2: el mosquetón fugitivo */
 #nido{height:96px;margin-top:40px}
-.mosq{position:fixed;z-index:6;left:-200px;top:-200px;width:64px;height:64px;padding:0;border-radius:50%;background:none;cursor:pointer;touch-action:manipulation;transition:left var(--d,0s) cubic-bezier(.2,.9,.25,1),top var(--d,0s) cubic-bezier(.2,.9,.25,1),rotate var(--d,0s) ease-out,opacity .4s}
+.mosq{position:absolute;z-index:6;left:-200px;top:-200px;width:64px;height:64px;padding:0;border-radius:50%;background:none;cursor:pointer;touch-action:manipulation;transition:left var(--d,0s) cubic-bezier(.2,.9,.25,1),top var(--d,0s) cubic-bezier(.2,.9,.25,1),rotate var(--d,0s) ease-out,opacity .4s}
 .mosq:hover,.mosq:focus-visible{outline:none}
 .mosq svg{display:block;width:100%;height:100%;overflow:visible}
-.mosq .cuerpo{opacity:.14;transition:opacity .4s}
+.mosq .cuerpo{opacity:.035;transition:opacity .4s}
 .mosq.despierto .cuerpo{opacity:1;filter:drop-shadow(0 0 8px #ff6a00aa)}
-.mosq .destello{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:16 400;stroke-dashoffset:416;animation:destello 5s ease-in-out infinite}
+.mosq .destello{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:16 400;stroke-dashoffset:416;animation:destello 5s ease-in-out infinite}
 .mosq.despierto .destello{display:none}
-@keyframes destello{0%{stroke-dashoffset:416;opacity:0}4%{opacity:.9}20%{stroke-dashoffset:-16;opacity:.9}24%,100%{stroke-dashoffset:-16;opacity:0}}
+@keyframes destello{0%{stroke-dashoffset:416;opacity:0}4%{opacity:.3}20%{stroke-dashoffset:-16;opacity:.3}24%,100%{stroke-dashoffset:-16;opacity:0}}
 .mosq.cansado{animation:tiembla .5s ease-in-out infinite}
 @keyframes tiembla{50%{translate:0 5px}}
 .mosq.oculto{opacity:0;pointer-events:none}
@@ -156,12 +156,12 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
 @keyframes chispa{to{translate:var(--dx) var(--dy);opacity:0}}
 .atrapado{position:fixed;z-index:8;translate:-50% -50%;color:#fff;font:800 2.4rem "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-shadow:0 0 14px #ff6a00;pointer-events:none;animation:sube 1s ease-out forwards}
 @keyframes sube{to{translate:-50% -190%;opacity:0}}
-#premio{width:min(92vw,620px);max-height:96svh;padding:0;border:0;border-radius:24px;overflow:auto;background:#0b0c0a;color:#fff;box-shadow:0 0 0 2px var(--or),0 30px 90px #000}
+#premio{width:fit-content;min-width:min(92vw,300px);max-width:92vw;max-height:96svh;padding:0;border:0;border-radius:24px;overflow:auto;background:#0b0c0a;color:#fff;box-shadow:0 0 0 2px var(--or),0 30px 90px #000}
 #premio[open]{animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
 #premio::backdrop{background:#000c;backdrop-filter:blur(14px)}
 #premio figure{position:relative}
-#premio video{display:block;width:100%;max-height:78svh;background:#000;object-fit:contain}
-#premio figcaption{text-align:center;padding:16px 56px 22px;border-top:5px solid var(--or)}
+#premio video{display:block;width:auto;max-width:92vw;min-width:min(92vw,300px);max-height:72svh;margin:0 auto;background:#000;cursor:pointer}
+#premio figcaption{width:0;min-width:100%;text-align:center;padding:16px 20px 20px;border-top:5px solid var(--or)}
 #premio figcaption span{color:var(--or);font-weight:600;text-transform:uppercase}
 #premio h3{margin:4px 0 0;font:800 2rem/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
 #cp{position:absolute;top:12px;right:12px;z-index:1;width:44px;height:44px;padding:0;text-align:center;border-radius:50%;background:#000a;color:#fff;font-size:1.5rem}
@@ -208,7 +208,7 @@ body.alerta #susto{animation:parpadeo 1.6s ease-in-out infinite}
 <dialog id="visor"><img id="grande" alt="Fotografía ampliada"><div class="ctr"><button id="ant">Anterior</button><button id="cv">Cerrar</button><button id="sig">Siguiente</button></div></dialog>
 <dialog id="premio" aria-label="¡Atrapado!">
   <button id="cp" aria-label="Cerrar">✕</button>
-  <figure><video id="premioVid" src="easter2.mp4" poster="easter2.jpg" playsinline controls preload="none"></video><figcaption><span>¡Atrapado!</span><h3>El mosquetón fugitivo</h3></figcaption></figure>
+  <figure><video id="premioVid" src="easter2.mp4" poster="easter2.jpg" playsinline muted loop preload="none"></video><figcaption><h3>TE CHACHÉ PLANCHÍN!!!!</h3></figcaption></figure>
 </dialog>
 <button class="mosq" id="mosq" aria-label="Mosquetón escondido"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="cuerpo"><path d="M20 54V22Q20 9 34 9Q52 9 52 27V38Q52 54 36 54Z" fill="none" stroke="#ff6a00" stroke-width="7" stroke-linejoin="round"/><path d="M20 22V46" fill="none" stroke="#9acd00" stroke-width="5" stroke-linecap="round"/><rect x="14" y="30" width="12" height="9" rx="3" fill="#4b5320"/></g><path class="destello" pathLength="400" d="M20 54V22Q20 9 34 9Q52 9 52 27V38Q52 54 36 54Z"/></svg></button>
 <script src="datos.js"></script>
@@ -382,7 +382,8 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   const carga = () => { if (vid.preload !== "auto") { vid.preload = "auto"; vid.load(); } };
   let estado = "dormido", fugas = 0, ultima = 0, giro = 0, reloj, cola;
   const centro = () => { const r = mq.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const coloca = (x, y, dur = 0) => { mq.style.setProperty("--d", dur + "s"); mq.style.left = x + "px"; mq.style.top = y + "px"; };
+  const colocaPagina = (x, y, dur = 0) => { mq.style.setProperty("--d", dur + "s"); mq.style.left = x + "px"; mq.style.top = y + "px"; };
+  const coloca = (x, y, dur = 0) => colocaPagina(x + scrollX, y + scrollY, dur);
   function descansa() {
     if (estado !== "dormido") return;
     const r = nido.getBoundingClientRect();
@@ -424,12 +425,23 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
       if (dp >= lejos && dc <= rango) buenos.push({x, y});
     }
     const d = buenos.length ? buenos[(Math.random() * buenos.length) | 0] : mejor;
-    const dur = .3 + c * .14;
+    let dur = .3 + c * .14, lejano = null;
+    const techo = scrollY - innerHeight * 1.2;
+    if (c === 0 && techo > 150) {
+      lejano = {x: 20 + Math.random() * (innerWidth - T - 40), y: 90 + Math.random() * Math.min(innerHeight * .6, techo - 90)};
+      dur = .7;
+    }
     giro += 360 * (c % 2 ? -1 : 1) * (c < 3 ? 2 : 1);
     mq.style.rotate = giro + "deg";
-    coloca(d.x, d.y, dur);
+    if (lejano) {
+      colocaPagina(lejano.x, lejano.y, dur);
+      const t = document.createElement("b");
+      t.className = "atrapado"; t.textContent = "¡Se escapó hacia arriba!";
+      t.style.left = "50%"; t.style.top = "45%"; t.style.fontSize = "1.8rem";
+      document.body.append(t); setTimeout(() => t.remove(), 1000);
+    } else coloca(d.x, d.y, dur);
     estela(dur);
-    armaReloj(6000);
+    armaReloj(lejano ? 30000 : 6000);
     if (fugas >= tope) setTimeout(() => { if (estado === "huyendo") { estado = "cansado"; mq.classList.add("cansado"); armaReloj(9000); } }, dur * 1000);
   }
   function reinicia() {
@@ -461,8 +473,8 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
     }
     mq.classList.add("oculto");
     setTimeout(() => {
-      carga(); dlg.showModal(); vid.currentTime = 0; vid.muted = false;
-      vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
+      carga(); dlg.showModal(); vid.muted = true; vid.currentTime = 0;
+      vid.play().catch(() => {});
     }, reducir ? 0 : 650);
   }
   addEventListener("pointermove", e => {
@@ -482,7 +494,9 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   dlg.addEventListener("close", () => { vid.pause(); mq.classList.remove("oculto"); reinicia(); });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   document.getElementById("cp").onclick = () => dlg.close();
-  vid.addEventListener("error", () => vid.removeAttribute("controls"));
+  vid.addEventListener("volumechange", () => { if (!vid.muted) vid.muted = true; });
+  vid.addEventListener("click", () => { vid.paused ? vid.play().catch(() => {}) : vid.pause(); });
+  vid.addEventListener("error", () => { vid.hidden = true; });
   addEventListener("scroll", descansa, {passive: true});
   addEventListener("resize", descansa);
   setInterval(descansa, 500);
