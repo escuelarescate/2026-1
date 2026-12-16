@@ -9,7 +9,7 @@
 <title>Curso Especializado de Rescate, Promoción I-2026</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#d9dad5;--card:#c8cabf;--ink:#151613;--mute:#4c4f46;--or:#ff6a00;--olive:#4b5320;--bg:#161714;--card:#24261f;--ink:#eceee6;--mute:#a4a79b}
+:root{color-scheme:dark;--or:#ff6a00;--olive:#4b5320;--bg:#161714;--card:#24261f;--ink:#eceee6;--mute:#a4a79b}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
@@ -126,6 +126,20 @@ header>.baja{translate:none;scale:none;opacity:calc(1 - var(--h,0) * 10)}
 @media(hover:none){.flecha{display:none}}
 #cuenta{margin-top:14px;text-align:center;color:var(--mute);font:800 1.15rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.15em;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){.sigue i{animation:none}}
+/* easter egg: modo alarma */
+#sirena{position:fixed;inset:0;z-index:98;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+#sirena::before{content:"";position:absolute;inset:-75%;background:conic-gradient(#ff6a0088 0 40deg,transparent 40deg 180deg,#ff1a1a77 180deg 220deg,transparent 220deg);animation:giro 2s linear infinite}
+body.alerta #sirena{opacity:1}
+#aviso{position:fixed;top:70px;left:50%;translate:-50% -20px;z-index:100;padding:10px 22px;border:2px solid var(--or);border-radius:999px;background:#000d;color:#fff;font:800 1.2rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s,translate .4s}
+body.alerta #aviso{opacity:1;translate:-50% 0}
+@media(prefers-reduced-motion:reduce){#sirena::before{animation:none;inset:0;background:#ff6a0033}}
+#susto{position:fixed;top:50%;left:50%;z-index:99;width:min(80vw,520px);max-height:70svh;object-fit:contain;translate:-50% -50%;border:4px solid var(--or);border-radius:16px;box-shadow:0 0 60px #ff1a1a;opacity:0;pointer-events:none}
+body.alerta #susto{animation:parpadeo .55s steps(1) infinite}
+@keyframes parpadeo{
+  0%{opacity:1;rotate:-3deg}
+  50%{opacity:0;rotate:3deg}
+}
+@media(prefers-reduced-motion:reduce){body.alerta #susto{animation:none;opacity:1}}
 </style>
 </head>
 <body class="cargando">
@@ -294,6 +308,36 @@ document.querySelectorAll("h2, #galeria, #lista").forEach(x => { x.classList.add
   addEventListener("scroll", sc, {passive: true});
   addEventListener("resize", sc);
   sc();
+})();
+</script>
+<script>
+/* easter egg: toca el escudo 5 veces o usa el código Konami */
+(() => {
+  const FOTO = "easter.jpg"; // <-- pon aquí el nombre de la foto
+  const sir = document.createElement("div"), av = document.createElement("div"), foto = new Image();
+  sir.id = "sirena"; av.id = "aviso"; av.setAttribute("role", "status");
+  foto.id = "susto"; foto.alt = ""; foto.src = FOTO;
+  document.body.append(sir, foto, av);
+  let t;
+  function activar() {
+    clearTimeout(t);
+    document.body.classList.add("alerta");
+    av.textContent = "¡Modo rescate activado! Cada minuto cuenta.";
+    navigator.vibrate?.([200, 100, 200]);
+    t = setTimeout(() => document.body.classList.remove("alerta"), 7000);
+  }
+  let taps = 0, tt;
+  document.querySelector("header img").addEventListener("click", () => {
+    taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1200);
+    if (taps >= 5) { taps = 0; activar(); }
+  });
+  const sec = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+  let k = 0;
+  addEventListener("keydown", e => {
+    const tecla = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    k = tecla === sec[k] ? k + 1 : (tecla === sec[0] ? 1 : 0);
+    if (k === sec.length) { k = 0; activar(); }
+  });
 })();
 </script>
 </body>
